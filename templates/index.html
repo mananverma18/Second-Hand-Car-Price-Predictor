@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Used Car Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Used Car Price <span>Predictor</span></h1>
+    <p class="subtitle">Predict resale value using machine learning</p>
+
+    <form method="POST">
+        <div class="grid">
+            <input name="brand" placeholder="Brand" required>
+            <input name="model" placeholder="Model" required>
+            <input name="age" placeholder="Car Age (years)" required>
+            <input name="km" placeholder="Km Driven" required>
+
+            <select name="transmission">
+                <option>Manual</option>
+                <option>Automatic</option>
+            </select>
+
+            <select name="owner">
+                <option>First Owner</option>
+                <option>Second Owner</option>
+                <option>Third Owner</option>
+            </select>
+
+            <select name="fuel">
+                <option>Petrol</option>
+                <option>Diesel</option>
+                <option>CNG</option>
+                <option>Electric</option>
+            </select>
+        </div>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if prediction is not none %}
+    <div class="result">
+        Estimated Price: ₹ {{ "%.2f"|format(prediction) }}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+</div>
+</body>
+</html>
